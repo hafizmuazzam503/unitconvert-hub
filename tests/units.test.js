@@ -1,0 +1,12 @@
+import test from "node:test";import assert from "node:assert/strict";import{convert,formatResult,CATEGORIES}from"../src/units.js";
+test("meters convert to feet",()=>assert.ok(Math.abs(convert(1,"Length","Meter","Foot")-3.280839895)<1e-8));
+test("kilometers convert to miles",()=>assert.ok(Math.abs(convert(5,"Length","Kilometer","Mile")-3.10685596)<1e-7));
+test("Celsius converts to Fahrenheit",()=>assert.equal(convert(100,"Temperature","Celsius","Fahrenheit"),212));
+test("Fahrenheit converts to Celsius",()=>assert.equal(convert(32,"Temperature","Fahrenheit","Celsius"),0));
+test("Kelvin converts to Celsius",()=>assert.equal(convert(273.15,"Temperature","Kelvin","Celsius"),0));
+test("kilograms convert to pounds",()=>assert.ok(Math.abs(convert(1,"Mass","Kilogram","Pound")-2.20462262)<1e-7));
+test("decimal and binary data units remain distinct",()=>assert.equal(convert(1,"Data","Gigabyte","Megabyte"),1000));
+test("same unit preserves value",()=>assert.equal(convert(42,"Area","Acre","Acre"),42));
+test("invalid numeric input rejected",()=>assert.throws(()=>convert("x","Length","Meter","Foot")));
+test("eight categories are available",()=>assert.equal(Object.keys(CATEGORIES).length,8));
+test("formatting removes negative zero",()=>assert.equal(formatResult(-0),"0"));
